@@ -183,9 +183,9 @@ Use these for mock interviews at the end of each phase.
 - [ ] P6: replay tests and CI eval gate
 - [ ] P6: deployed
 - [ ] P7: README, demo video and live demo
-- [ ] P7: decision records and AI_USAGE.md
+- [ ] P7: decision records and AI_USAGE.md (first remove AI_USAGE.md from .gitignore, where it's kept private since 2026-12-09)
 - [ ] P7: one month of real use reported
 
 ## 12. Session log (newest first; keep the last 5 and fold older ones into one summary line)
 
-- No sessions yet.
+- 2026-12-09: P1 Task 1 done. Surveyed Greenhouse/Lever/Ashby feeds (6 companies) in `notes/job-board-survey.md`. Learned: key = source + source_job_id; the content hash detects changes to the same job, not new jobs; upsert with change detection; skip + log for dead feeds; real feeds can differ from the docs (Ashby has `id`, Lever has `createdAt` in epoch ms). Claude tied up the notes' loose ends at my request (log in AI_USAGE.md). Compared Python tooling (uv / Poetry / pip+venv) with the 3-paths rule and chose uv. AI_USAGE.md is gitignored for now (see P7). New standing rule: Claude creates any needed .md files (decision records included) as empty templates with headings and prompts only; I write all the content. Decision record 0001 drafted (Claude fixes typos/small nits without asking; AI_USAGE.md logs only important AI work). Resume here: (1) finish 0001's Context section (Render deploy, 8–10 h/week, employer signal), (2) Part B: install uv, pick a Python version, init the project with the src/ layout, check README/.gitignore weren't overwritten and .venv is ignored, commit pyproject.toml + uv.lock + .python-version. Quick checks still open: why commit uv.lock but not .venv? Why write a decision record when the code shows uv?
