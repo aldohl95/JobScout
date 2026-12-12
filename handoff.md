@@ -78,7 +78,7 @@ Daily scheduler → WORKFLOW (plain code, fixed order, each stage checkpointed i
 Tracker exposed as an MCP server · every step traced with OpenTelemetry
 ```
 
-**Already decided** (still teach me the tradeoffs so I can write the decision records): Python for the pipeline · PostgreSQL + pgvector · public job-board APIs only · hand-written agent loop first · React review UI · OpenTelemetry tracing · MCP server for the tracker · Render + Netlify hosting.
+**Already decided** (still teach me the tradeoffs so I can write the decision records): Python for the pipeline · PostgreSQL + pgvector · public job-board APIs only · hand-written agent loop first · React review UI · OpenTelemetry tracing · MCP server for the tracker · AWS hosting, for AWS experience (exact services chosen in Phase 6; changed from Render + Netlify on 2026-12-11).
 
 **Constraints**
 - No scraping LinkedIn, Indeed or Handshake. Respect rate limits.
@@ -124,7 +124,7 @@ Each phase lists what I learn, what I build, when it's done, and the decisions l
 - Learn: durable execution and checkpoints, retries with backoff, rate limits, spending caps, prompt caching, model routing, testing nondeterministic systems, CI/CD.
 - Build: checkpoint each stage so a crash resumes. Idempotent writes, retries, a hard per-run spending cap, prompt caching, and a cheap model for extraction with a strong one for letters. Tests that replay recorded LLM responses. GitHub Actions that runs tests and evals on pull requests touching prompts or model settings, and fails if scores drop. Deploy.
 - Done when: CI blocks a deliberately worse prompt, and the deployed system runs daily.
-- Decisions: durable execution approach · how to record and replay LLM responses · Postgres hosting with pgvector.
+- Decisions: durable execution approach · how to record and replay LLM responses · which AWS services run the pipeline, Postgres with pgvector and the React UI · AWS budget alerts and cost limits.
 
 **Phase 7 (week 10): Proof of work**
 - Learn: writing decision records and technical write-ups, demoing a system clearly.
@@ -188,4 +188,5 @@ Use these for mock interviews at the end of each phase.
 
 ## 12. Session log (newest first; keep the last 5 and fold older ones into one summary line)
 
+- 2026-12-11: Installed uv 0.13.14 on Windows (working in the Windows clone, not WSL). Claude wrote 0001's Context at my request. Switched hosting from Render + Netlify to AWS for AWS experience; decision record 0002 written by Claude at my request. AWS account setup waits until Phase 6. Moved the repo to C:\Users\tevit\Projects\JobScout (out of OneDrive). uv project set up with the src/ layout on Python 3.14 (switched from 3.15 for library support); .gitignore covers __pycache__ and .venv; Git now uses the GitHub noreply email. Resume here: commit the uv setup, then the database access layer + migrations decision (3-paths).
 - 2026-12-09: P1 Task 1 done. Surveyed Greenhouse/Lever/Ashby feeds (6 companies) in `notes/job-board-survey.md`. Learned: key = source + source_job_id; the content hash detects changes to the same job, not new jobs; upsert with change detection; skip + log for dead feeds; real feeds can differ from the docs (Ashby has `id`, Lever has `createdAt` in epoch ms). Claude tied up the notes' loose ends at my request (log in AI_USAGE.md). Compared Python tooling (uv / Poetry / pip+venv) with the 3-paths rule and chose uv. AI_USAGE.md is gitignored for now (see P7). New standing rule: Claude creates any needed .md files (decision records included) as empty templates with headings and prompts only; I write all the content. Decision record 0001 drafted (Claude fixes typos/small nits without asking; AI_USAGE.md logs only important AI work). Resume here: (1) finish 0001's Context section (Render deploy, 8–10 h/week, employer signal), (2) Part B: install uv, pick a Python version, init the project with the src/ layout, check README/.gitignore weren't overwritten and .venv is ignored, commit pyproject.toml + uv.lock + .python-version. Quick checks still open: why commit uv.lock but not .venv? Why write a decision record when the code shows uv?

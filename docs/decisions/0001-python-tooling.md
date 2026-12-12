@@ -4,7 +4,10 @@
 Accepted 2026-12-09
 
 ## Context
-The problem needing solving was deciding which Python tool to use. The constraint was a tool that was industry standard.
+JobScout needs a way to manage Python versions, dependencies and virtual environments. Constraints:
+- It will be deployed to AWS later, so installs must be reproducible: the server has to get the exact same package versions as my machine (a lockfile).
+- I have about 8 to 10 hours a week, so setup and upkeep should take as little time as possible.
+- This is my main portfolio project, so the tooling should look current to employers.
 
 ## Options considered
 uv - industry standard for new projects. Fast and all in one tool. Downside is it is new and being bought by OpenAI.
