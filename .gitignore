@@ -4,3 +4,6 @@ AI_USAGE.md
 # Python
 __pycache__/
 .venv/
+
+# Private mentor notes, kept local
+handoff.md
