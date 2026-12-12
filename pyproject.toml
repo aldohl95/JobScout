@@ -1,0 +1,14 @@
+[project]
+name = "jobscout"
+version = "0.1.0"
+description = "Finds job and internship postings that fit a candidate, drafts grounded cover letters, and adds approved ones to an application tracker."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+jobscout = "jobscout:main"
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"
